@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FYP Management - University Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Fyp_management.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="logo.png" alt="University Logo" class="logo">
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="studentDashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="#" class="active"><i class="fas fa-file-alt"></i> FYP Status</a></li>
+            <li><a href="#"><i class="fas fa-certificate"></i> Degree Clearance</a></li>
+            <li><a href="#"><i class="fas fa-bell"></i> Notifications</a></li>
+            <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Background Slider -->
+        <div class="background-slider">
+            <img src="lgu.jpeg" class="slide active">
+            <img src="lgu1.jpeg" class="slide">
+            <img src="lgu2.jpeg" class="slide">
+            <img src="lgu3.jpeg" class="slide">
+        </div>
+
+        <!-- Navbar -->
+        <nav class="top-navbar">
+            <div class="navbar-center">
+                <h1>FYP Management</h1>
+            </div>
+        </nav>
+
+        <!-- FYP Header -->
+        <div class="fyp-header">
+            <div class="fyp-title">
+                <h2>Final Year Project</h2>
+                <p>Track and manage your project progress</p>
+            </div>
+            <div class="fyp-progress">
+                <div>Overall Progress: <strong>50%</strong></div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FYP Stages Grid -->
+        <div class="fyp-stages">
+            <!-- Idea Submission Stage -->
+            <div class="stage-card" id="ideaSubmissionCard">
+                <div class="stage-header">
+                    <div class="stage-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="stage-info">
+                        <h3>Idea Submission</h3>
+                        <div class="stage-status">
+                            Status: 
+                            <span class="status-badge status-completed">Completed</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stage-details">
+                    <p>Submit your FYP idea for approval. Ensure it's unique and innovative.</p>
+                    <div class="stage-actions">
+                        <button class="btn btn-outline" id="viewIdeaBtn">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Supervisor Selection Stage -->
+            <div class="stage-card" id="supervisorSelectionCard">
+                <div class="stage-header">
+                    <div class="stage-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="stage-info">
+                        <h3>Supervisor Selection</h3>
+                        <div class="stage-status">
+                            Status: 
+                            <span class="status-badge status-pending">Pending</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stage-details">
+                    <p>Choose your project supervisor from available faculty members.</p>
+                    <div class="stage-actions">
+                        <button class="btn btn-outline" id="selectSupervisorBtn">Select Supervisor</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proposal Defense Stage -->
+            <!-- <div class="stage-card">
+                <div class="stage-header">
+                    <div class="stage-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <div class="stage-info">
+                        <h3>Proposal Defense</h3>
+                        <div class="stage-status">
+                            Status: 
+                            <span class="status-badge status-current">In Progress</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stage-details">
+                    <p>Prepare and defend your project proposal before the committee.</p>
+                    <div class="stage-actions">
+                        <button class="btn btn-primary">Upload Document</button>
+                        <button class="btn btn-outline">View Guidelines</button>
+                    </div>
+                </div>
+            </div> -->
+
+
+            <!-- Proposal Defense Stage -->
+<div class="stage-card" id="proposalDefenseCard">
+    <div class="stage-header">
+        <div class="stage-icon">
+            <i class="fas fa-file-contract"></i>
+        </div>
+        <div class="stage-info">
+            <h3>Proposal Defense</h3>
+            <div class="stage-status">
+                Status: 
+                <span class="status-badge status-current">In Progress</span>
+            </div>
+        </div>
+    </div>
+    <div class="stage-details">
+        <p>Prepare and defend your project proposal before the committee.</p>
+        <div class="stage-actions">
+            <button class="btn btn-primary" id="uploadProposalBtn">Upload Document</button>
+            <button class="btn btn-outline view-guidelines-btn">View Guidelines</button>
+        </div>
+    </div>
+</div>
+            <!-- SRS Phase Stage -->
+            <div class="stage-card">
+                <div class="stage-header">
+                    <div class="stage-icon">
+                        <i class="fas fa-file-code"></i>
+                    </div>
+                    <div class="stage-info">
+                        <h3>SRS Phase</h3>
+                        <div class="stage-status">
+                            Status: 
+                            <span class="status-badge status-pending">Pending</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stage-details">
+                    <p>Develop and submit the Software Requirements Specification document.</p>
+                    <div class="stage-actions">
+                        <button class="btn btn-outline" disabled>Start SRS</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Internal Evaluation Stage -->
+            <div class="stage-card">
+                <div class="stage-header">
+                    <div class="stage-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="stage-info">
+                        <h3>Internal Evaluation</h3>
+                        <div class="stage-status">
+                            Status: 
+                            <span class="status-badge status-pending">Pending</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stage-details">
+                    <p>Internal evaluation by department faculty members.</p>
+                    <div class="stage-actions">
+                        <button class="btn btn-outline" disabled>Not Available</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- External Evaluation Stage -->
+            <div class="stage-card">
+                <div class="stage-header">
+                    <div class="stage-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stage-info">
+                        <h3>External Evaluation</h3>
+                        <div class="stage-status">
+                            Status: 
+                            <span class="status-badge status-pending">Pending</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stage-details">
+                    <p>Final evaluation by external examiners from industry or other institutions.</p>
+                    <div class="stage-actions">
+                        <button class="btn btn-outline" disabled>Not Available</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity Section -->
+        <div class="activity-section">
+            <div class="section-header">
+                <h3>Recent Activity</h3>
+                <i class="fas fa-history" style="color: #2e7d32;"></i>
+            </div>
+            <ul class="activity-list">
+                <li class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>Supervisor Assigned</h4>
+                        <p>Dr. Sarah Johnson has been assigned as your FYP supervisor</p>
+                        <div class="activity-time">2 days ago</div>
+                    </div>
+                </li>
+                <li class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>Proposal Document Uploaded</h4>
+                        <p>You have uploaded the initial proposal document</p>
+                        <div class="activity-time">1 week ago</div>
+                    </div>
+                </li>
+                <li class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>FYP Idea Approved</h4>
+                        <p>Your FYP idea "AI-Based Learning System" has been approved</p>
+                        <div class="activity-time">2 weeks ago</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </main>
+</div>
+
+<!-- Idea Submission Modal -->
+<div class="modal-overlay" id="ideaModal">
+    <div class="idea-modal">
+        <div class="modal-header">
+            <h2>Submit FYP Idea</h2>
+            <button class="close-modal" id="closeModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="ideaForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="projectTitle">Project Title *</label>
+                        <input type="text" id="projectTitle" placeholder="Enter your project title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="domain">Domain *</label>
+                        <select id="domain" required>
+                            <option value="">Select Domain</option>
+                            <option value="ai">Artificial Intelligence</option>
+                            <option value="web">Web Development</option>
+                            <option value="mobile">Mobile Applications</option>
+                            <option value="data">Data Science</option>
+                            <option value="iot">Internet of Things</option>
+                            <option value="cyber">Cyber Security</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Project Description *</label>
+                    <textarea id="description" placeholder="Describe your project idea, objectives, and expected outcomes..." required></textarea>
+                    <div class="character-count" id="descriptionCount">0/500 characters</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="objectives">Key Objectives *</label>
+                    <textarea id="objectives" placeholder="List the main objectives of your project..." required></textarea>
+                    <div class="character-count" id="objectivesCount">0/300 characters</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="technologies">Technologies to be Used</label>
+                    <input type="text" id="technologies" placeholder="e.g., Python, React, TensorFlow, MongoDB...">
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Supporting Document (Optional)</label>
+                    <div class="file-upload" id="fileUploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload or drag and drop</p>
+                        <span>PDF, DOC, DOCX (Max. 5MB)</span>
+                        <input type="file" id="supportingDoc" class="file-input" accept=".pdf,.doc,.docx">
+                    </div>
+                    <div class="uploaded-file" id="uploadedFile">
+                        <i class="fas fa-file-pdf"></i>
+                        <span id="fileName">document.pdf</span>
+                        <button type="button" class="remove-file" id="removeFile">&times;</button>
+                    </div>
+                </div>
+
+                <div class="requirements-list">
+                    <h4>Submission Requirements:</h4>
+                    <ul>
+                        <li>Project title should be clear and descriptive</li>
+                        <li>Description must be at least 150 characters</li>
+                        <li>Specify at least 3 key objectives</li>
+                        <li>Select appropriate domain for your project</li>
+                        <li>Ensure your idea is original and innovative</li>
+                    </ul>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-cancel" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-submit" id="submitBtn">Submit Idea</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Supervisor Selection Modal -->
+<div class="modal-overlay" id="supervisorModal">
+    <div class="supervisor-modal">
+        <div class="modal-header">
+            <h2>Select Your FYP Supervisor</h2>
+            <button class="close-modal" id="closeSupervisorModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Available Supervisors</label>
+                <p style="color: #666; margin-bottom: 15px;">Select one supervisor from the list below. You will be notified about the acceptance or rejection of your request.</p>
+                
+                <div class="supervisor-grid" id="supervisorGrid">
+                    <!-- Supervisor cards will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="notification-message">
+                <i class="fas fa-info-circle"></i>
+                <h4>Selection Process</h4>
+                <p>After selecting a supervisor, your request will be sent for approval. You will receive a notification once the supervisor accepts or rejects your request. Please check your notifications regularly for updates.</p>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-cancel" id="cancelSupervisorBtn">Cancel</button>
+                <button type="button" class="btn btn-submit" id="submitSupervisorBtn" disabled>Submit Selection</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Proposal Defense Modal -->
+<div class="modal-overlay" id="proposalModal">
+    <div class="proposal-modal">
+        <div class="modal-header">
+            <h2>Proposal Defense Submission</h2>
+            <button class="close-modal" id="closeProposalModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="proposalTitle">Project Title</label>
+                <input type="text" id="proposalTitle" value="AI-Based Learning Management System" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="supervisorName">Supervisor</label>
+                <input type="text" id="supervisorName" value="Dr. Sarah Johnson" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Proposal Document *</label>
+                <div class="file-upload" id="proposalUploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Click to upload or drag and drop</p>
+                    <span>PDF format only (Max. 10MB)</span>
+                    <input type="file" id="proposalDoc" class="file-input" accept=".pdf" required>
+                </div>
+                <div class="uploaded-file" id="proposalUploadedFile">
+                    <i class="fas fa-file-pdf"></i>
+                    <span id="proposalFileName">proposal.pdf</span>
+                    <button type="button" class="remove-file" id="removeProposalFile">&times;</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="presentationDate">Preferred Presentation Date *</label>
+                <input type="date" id="presentationDate" required min="2024-03-01">
+            </div>
+
+            <div class="form-group">
+                <label for="timeSlot">Preferred Time Slot *</label>
+                <select id="timeSlot" required>
+                    <option value="">Select Time Slot</option>
+                    <option value="9:00-10:00">9:00 AM - 10:00 AM</option>
+                    <option value="10:30-11:30">10:30 AM - 11:30 AM</option>
+                    <option value="2:00-3:00">2:00 PM - 3:00 PM</option>
+                    <option value="3:30-4:30">3:30 PM - 4:30 PM</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="additionalNotes">Additional Notes (Optional)</label>
+                <textarea id="additionalNotes" placeholder="Any special requirements or notes for the committee..." rows="3"></textarea>
+                <div class="character-count" id="notesCount">0/200 characters</div>
+            </div>
+
+            <div class="requirements-list">
+                <h4>Proposal Defense Requirements:</h4>
+                <ul>
+                    <li>Complete proposal document in PDF format</li>
+                    <li>Minimum 15 pages excluding references</li>
+                    <li>Include literature review and methodology</li>
+                    <li>Clear project timeline and deliverables</li>
+                    <li>Plagiarism report attached (if available)</li>
+                    <li>Submit at least 1 week before preferred date</li>
+                </ul>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-outline" id="viewGuidelinesBtn">View Guidelines</button>
+                <button type="button" class="btn btn-cancel" id="cancelProposalBtn">Cancel</button>
+                <button type="submit" class="btn btn-submit" id="submitProposalBtn">Submit Proposal</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Guidelines Modal -->
+<div class="modal-overlay" id="guidelinesModal">
+    <div class="guidelines-modal">
+        <div class="modal-header">
+            <h2>Proposal Defense Guidelines</h2>
+            <button class="close-modal" id="closeGuidelinesModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="guidelines-content">
+                <div class="guideline-section">
+                    <h3><i class="fas fa-file-alt"></i> Document Requirements</h3>
+                    <ul>
+                        <li><strong>Format:</strong> PDF format only</li>
+                        <li><strong>Length:</strong> 15-25 pages (excluding references)</li>
+                        <li><strong>Sections:</strong> Title, Abstract, Introduction, Literature Review, Methodology, Timeline, References</li>
+                        <li><strong>References:</strong> APA 7th edition format</li>
+                    </ul>
+                </div>
+
+                <div class="guideline-section">
+                    <h3><i class="fas fa-presentation"></i> Presentation Guidelines</h3>
+                    <ul>
+                        <li><strong>Duration:</strong> 15 minutes presentation + 10 minutes Q&A</li>
+                        <li><strong>Slides:</strong> Maximum 12 slides</li>
+                        <li><strong>Content:</strong> Problem statement, objectives, methodology, expected outcomes</li>
+                        <li><strong>Practice:</strong> Rehearse your presentation multiple times</li>
+                    </ul>
+                </div>
+
+                <div class="guideline-section">
+                    <h3><i class="fas fa-clipboard-check"></i> Evaluation Criteria</h3>
+                    <ul>
+                        <li><strong>Technical Soundness (30%):</strong> Methodology and approach</li>
+                        <li><strong>Originality (25%):</strong> Innovation and uniqueness</li>
+                        <li><strong>Feasibility (20%):</strong> Realistic timeline and resources</li>
+                        <li><strong>Presentation (15%):</strong> Clarity and communication</li>
+                        <li><strong>Documentation (10%):</strong> Quality of written proposal</li>
+                    </ul>
+                </div>
+
+                <div class="guideline-section">
+                    <h3><i class="fas fa-calendar-alt"></i> Important Dates</h3>
+                    <ul>
+                        <li><strong>Submission Deadline:</strong> March 15, 2024</li>
+                        <li><strong>Presentation Week:</strong> March 25-29, 2024</li>
+                        <li><strong>Results Announcement:</strong> Within 3 working days after presentation</li>
+                    </ul>
+                </div>
+
+                <div class="guideline-section">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Common Mistakes to Avoid</h3>
+                    <ul>
+                        <li>Incomplete literature review</li>
+                        <li>Unclear methodology</li>
+                        <li>Overambitious timeline</li>
+                        <li>Poor time management during presentation</li>
+                        <li>Inadequate preparation for questions</li>
+                    </ul>
+                </div>
+
+                <div class="notification-message">
+                    <i class="fas fa-info-circle"></i>
+                    <h4>Need Help?</h4>
+                    <p>Contact your supervisor or the FYP committee at <strong>fyp-committee@university.edu</strong> for any clarifications or assistance.</p>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-primary" id="closeGuidelinesBtn">Understood</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Internal Evaluation Modal -->
+<div class="modal-overlay" id="internalEvaluationModal">
+    <div class="internal-evaluation-modal">
+        <div class="modal-header">
+            <h2>Internal Evaluation Submission</h2>
+            <button class="close-modal" id="closeInternalModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="evaluation-info">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Project Title:</label>
+                        <span>AI-Based Learning Management System</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Supervisor:</label>
+                        <span>Dr. Sarah Johnson</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Evaluation Date:</label>
+                        <span>April 15, 2024</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Evaluator:</label>
+                        <span>Prof. Michael Chen</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Project Documentation *</label>
+                <div class="file-upload-group">
+                    <div class="file-upload-item">
+                        <div class="file-upload" id="thesisUploadArea">
+                            <i class="fas fa-file-pdf"></i>
+                            <p>Final Thesis Document</p>
+                            <span>PDF format (Max. 20MB)</span>
+                            <input type="file" id="thesisDoc" class="file-input" accept=".pdf" required>
+                        </div>
+                        <div class="uploaded-file" id="thesisUploadedFile">
+                            <i class="fas fa-file-pdf"></i>
+                            <span id="thesisFileName">thesis.pdf</span>
+                            <button type="button" class="remove-file" id="removeThesisFile">&times;</button>
+                        </div>
+                    </div>
+
+                    <div class="file-upload-item">
+                        <div class="file-upload" id="sourceCodeUploadArea">
+                            <i class="fas fa-code"></i>
+                            <p>Source Code</p>
+                            <span>ZIP format (Max. 50MB)</span>
+                            <input type="file" id="sourceCode" class="file-input" accept=".zip,.rar,.7z">
+                        </div>
+                        <div class="uploaded-file" id="sourceCodeUploadedFile">
+                            <i class="fas fa-file-archive"></i>
+                            <span id="sourceCodeFileName">source_code.zip</span>
+                            <button type="button" class="remove-file" id="removeSourceCodeFile">&times;</button>
+                        </div>
+                    </div>
+
+                    <div class="file-upload-item">
+                        <div class="file-upload" id="presentationUploadArea">
+                            <i class="fas fa-presentation"></i>
+                            <p>Presentation Slides</p>
+                            <span>PDF/PPT format (Max. 10MB)</span>
+                            <input type="file" id="presentation" class="file-input" accept=".pdf,.ppt,.pptx">
+                        </div>
+                        <div class="uploaded-file" id="presentationUploadedFile">
+                            <i class="fas fa-file-powerpoint"></i>
+                            <span id="presentationFileName">presentation.pptx</span>
+                            <button type="button" class="remove-file" id="removePresentationFile">&times;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="projectDemo">Project Demo Video URL (Optional)</label>
+                <input type="url" id="projectDemo" placeholder="https://youtube.com/your-demo-video">
+                <small class="help-text">Provide a link to your project demonstration video (5-10 minutes)</small>
+            </div>
+
+            <div class="form-group">
+                <label for="achievements">Key Achievements & Challenges</label>
+                <textarea id="achievements" placeholder="Describe your main achievements, challenges faced, and how you overcame them..." rows="4"></textarea>
+                <div class="character-count" id="achievementsCount">0/500 characters</div>
+            </div>
+
+            <div class="form-group">
+                <label for="selfEvaluation">Self-Evaluation</label>
+                <div class="rating-section">
+                    <div class="rating-item">
+                        <label>Technical Implementation:</label>
+                        <div class="rating-stars">
+                            <span class="star" data-rating="1">★</span>
+                            <span class="star" data-rating="2">★</span>
+                            <span class="star" data-rating="3">★</span>
+                            <span class="star" data-rating="4">★</span>
+                            <span class="star" data-rating="5">★</span>
+                        </div>
+                        <span class="rating-value">0/5</span>
+                    </div>
+                    <div class="rating-item">
+                        <label>Documentation Quality:</label>
+                        <div class="rating-stars">
+                            <span class="star" data-rating="1">★</span>
+                            <span class="star" data-rating="2">★</span>
+                            <span class="star" data-rating="3">★</span>
+                            <span class="star" data-rating="4">★</span>
+                            <span class="star" data-rating="5">★</span>
+                        </div>
+                        <span class="rating-value">0/5</span>
+                    </div>
+                    <div class="rating-item">
+                        <label>Project Complexity:</label>
+                        <div class="rating-stars">
+                            <span class="star" data-rating="1">★</span>
+                            <span class="star" data-rating="2">★</span>
+                            <span class="star" data-rating="3">★</span>
+                            <span class="star" data-rating="4">★</span>
+                            <span class="star" data-rating="5">★</span>
+                        </div>
+                        <span class="rating-value">0/5</span>
+                    </div>
+                    <div class="rating-item">
+                        <label>Overall Performance:</label>
+                        <div class="rating-stars">
+                            <span class="star" data-rating="1">★</span>
+                            <span class="star" data-rating="2">★</span>
+                            <span class="star" data-rating="3">★</span>
+                            <span class="star" data-rating="4">★</span>
+                            <span class="star" data-rating="5">★</span>
+                        </div>
+                        <span class="rating-value">0/5</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="requirements-list">
+                <h4>Internal Evaluation Requirements:</h4>
+                <ul>
+                    <li>Complete thesis document in PDF format</li>
+                    <li>Well-documented source code</li>
+                    <li>Presentation slides for evaluation</li>
+                    <li>Project demonstration (video or live)</li>
+                    <li>Self-evaluation form completed</li>
+                    <li>All submissions must be original work</li>
+                </ul>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-cancel" id="cancelInternalBtn">Cancel</button>
+                <button type="button" class="btn btn-submit" id="submitInternalBtn">Submit for Evaluation</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="Fyp_management.js"></script>
+
+</body>
+</html>

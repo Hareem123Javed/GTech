@@ -1,0 +1,119 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #e8f5e9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Floating soft shapes */
+.background-shapes::before,
+.background-shapes::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: #a5d6a7;
+    animation: float 6s infinite ease-in-out;
+}
+
+.background-shapes::before {
+    width: 180px;
+    height: 180px;
+    top: 10%;
+    left: 15%;
+}
+
+.background-shapes::after {
+    width: 260px;
+    height: 260px;
+    bottom: 10%;
+    right: 20%;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(20px); }
+}
+
+.login-container {
+    background: white;
+    padding: 40px 50px;
+    width: 350px;
+    border-radius: 18px;
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.08);
+    animation: fadeIn 1.2s ease;
+    position: relative;
+    z-index: 5;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    color: #2e7d32;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #555;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+label {
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border: 1px solid #c8e6c9;
+    border-radius: 10px;
+    transition: all 0.2s;
+}
+
+input:focus {
+    border-color: #2e7d32;
+    box-shadow: 0 0 5px rgba(46, 125, 50, 0.3);
+    outline: none;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #1b5e20;
+    transform: translateY(-2px);
+}
+
+.error {
+    color: red;
+    text-align: center;
+    margin-top: 10px;
+}

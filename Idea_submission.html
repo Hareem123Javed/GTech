@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FYP Management - University Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Previous styles remain the same */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: #e8f5e9;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: rgba(39, 174, 96, 0.85);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(15px);
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            z-index: 2;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-header {
+            padding: 35px 25px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(33, 150, 83, 0.9);
+            margin-bottom: 10px;
+        }
+
+        .sidebar-header .logo {
+            width: 140px;
+            height: 140px;
+            display: block;
+            margin: 0 auto;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 15px;
+            flex: 1;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 12px;
+        }
+
+        .sidebar-menu li a {
+            text-decoration: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            padding: 14px 20px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            margin: 0 5px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-menu li a.active {
+            background: rgba(255, 255, 255, 0.95);
+            color: #27ae60;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-left: 4px solid #fff;
+        }
+
+        .sidebar-menu li a i {
+            margin-right: 18px;
+            width: 22px;
+            text-align: center;
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-menu li a:hover {
+            background: rgba(255, 255, 255, 0.95);
+            color: #27ae60;
+            transform: translateX(8px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar-menu li a:hover i {
+            transform: scale(1.2);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px 30px;
+            overflow-y: auto;
+            background: transparent;
+            position: relative;
+            z-index: 2;
+        }
+
+        .background-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .background-slider img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .background-slider img.active {
+            opacity: 1;
+        }
+
+        .top-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: rgba(200, 230, 201, 0.9);
+            padding: 15px 25px;
+            border-radius: 15px;
+            position: relative;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-center h1 {
+            color: #2e7d32;
+            font-size: 28px;
+            text-align: center;
+            flex: 1;
+            font-weight: 600;
+        }
+
+        .fyp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .fyp-title h2 {
+            color: #2e7d32;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .fyp-title p {
+            color: #555;
+            margin-top: 5px;
+        }
+
+        .fyp-progress {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .progress-bar {
+            width: 300px;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4caf50;
+            border-radius: 5px;
+            width: 50%;
+            transition: width 0.5s ease;
+        }
+
+        .fyp-stages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stage-card {
+            background: rgba(255,255,255,0.92);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: #4caf50;
+        }
+
+        .stage-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .stage-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stage-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(76, 175, 80, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .stage-icon i {
+            font-size: 22px;
+            color: #2e7d32;
+        }
+
+        .stage-info h3 {
+            color: #2e7d32;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .stage-status {
+            font-size: 14px;
+            color: #666;
+            display: flex;
+            align-items: center;
+        }
+
+        .status-badge {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+
+        .status-completed {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-pending {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .status-current {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .stage-details {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .stage-details p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .stage-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1b5e20;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #2e7d32;
+            color: #2e7d32;
+        }
+
+        .btn-outline:hover {
+            background: rgba(46, 125, 50, 0.1);
+        }
+
+        .activity-section {
+            background: rgba(255,255,255,0.92);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin-top: 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h3 {
+            color: #2e7d32;
+            font-size: 20px;
+            margin-right: 15px;
+        }
+
+        .activity-list {
+            list-style: none;
+        }
+
+        .activity-item {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+            align-items: flex-start;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(76, 175, 80, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .activity-icon i {
+            font-size: 18px;
+            color: #2e7d32;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-content h4 {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .activity-content p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .activity-time {
+            color: #999;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stage-card {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .stage-card:nth-child(1) { animation-delay: 0.1s; }
+        .stage-card:nth-child(2) { animation-delay: 0.2s; }
+        .stage-card:nth-child(3) { animation-delay: 0.3s; }
+        .stage-card:nth-child(4) { animation-delay: 0.4s; }
+        .stage-card:nth-child(5) { animation-delay: 0.5s; }
+        .stage-card:nth-child(6) { animation-delay: 0.6s; }
+
+        /* NEW: Idea Submission Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .idea-modal {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            transform: scale(0.9);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active .idea-modal {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .file-upload {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .file-upload:hover {
+            border-color: #4caf50;
+            background: rgba(76, 175, 80, 0.05);
+        }
+
+        .file-upload i {
+            font-size: 40px;
+            color: #4caf50;
+            margin-bottom: 10px;
+        }
+
+        .file-upload p {
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .file-upload span {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .uploaded-file {
+            display: flex;
+            align-items: center;
+            background: #f5f5f5;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .uploaded-file i {
+            color: #4caf50;
+            margin-right: 10px;
+        }
+
+        .uploaded-file span {
+            flex: 1;
+        }
+
+        .remove-file {
+            background: none;
+            border: none;
+            color: #f44336;
+            cursor: pointer;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .btn-cancel {
+            background: #f5f5f5;
+            color: #666;
+        }
+
+        .btn-cancel:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-submit {
+            background: #2e7d32;
+            color: white;
+            padding: 12px 30px;
+            font-size: 16px;
+        }
+
+        .btn-submit:hover {
+            background: #1b5e20;
+            transform: translateY(-2px);
+        }
+
+        .btn-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .character-count {
+            text-align: right;
+            font-size: 14px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .character-count.warning {
+            color: #ff9800;
+        }
+
+        .character-count.error {
+            color: #f44336;
+        }
+
+        .requirements-list {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .requirements-list h4 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        .requirements-list ul {
+            padding-left: 20px;
+            color: #666;
+        }
+
+        .requirements-list li {
+            margin-bottom: 5px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="logo.jpeg" alt="University Logo" class="logo">
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="studentDashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="#" class="active"><i class="fas fa-file-alt"></i> FYP Status</a></li>
+            <li><a href="#"><i class="fas fa-certificate"></i> Degree Clearance</a></li>
+            <li><a href="#"><i class="fas fa-upload"></i> Document Management</a></li>
+            <li><a href="#"><i class="fas fa-bell"></i> Notifications</a></li>
+            <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Background Slider -->
+        <div class="background-slider">
+            <img src="lgu.jpeg" class="slide active">
+            <img src="lgu1.jpeg" class="slide">
+            <img src="lgu2.jpeg" class="slide">
+            <img src="lgu3.jpeg" class="slide">
+        </div>
+
+        <!-- Navbar -->
+        <nav class="top-navbar">
+            <div class="navbar-center">
+                <h1>FYP Management</h1>
+            </div>
+        </nav>
+
+        <!-- FYP Header -->
+        <div class="fyp-header">
+            <div class="fyp-title">
+                <h2>Final Year Project</h2>
+                <p>Track and manage your project progress</p>
+            </div>
+            <div class="fyp-progress">
+                <div>Overall Progress: <strong>50%</strong></div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FYP Stages Grid -->
+        <div class="fyp-stages">
+            <!-- Idea Submission Stage -->
+            <div class="stage-card" id="ideaSubmissionCard">
+                <div class="stage-header">
+                    <div class="stage-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="stage-info">
+                        <h3>Idea Submission</h3>
+                        <div class="stage-status">
+                            Status: 
+                            <span class="status-badge status-completed">Completed</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stage-details">
+                    <p>Submit your FYP idea for approval. Ensure it's unique and innovative.</p>
+                    <div class="stage-actions">
+                        <button class="btn btn-outline" id="viewIdeaBtn">View Submission</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other stage cards remain the same -->
+            <div class="stage-card">
+                <div class="stage-header">
+                    <div class="stage-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="stage-info">
+                        <h3>Supervisor Selection</h3>
+                        <div class="stage-status">
+                            Status: 
+                            <span class="status-badge status-completed">Completed</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stage-details">
+                    <p>Choose your project supervisor from available faculty members.</p>
+                    <div class="stage-actions">
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other cards... -->
+        </div>
+
+        <!-- Recent Activity Section -->
+        <div class="activity-section">
+            <div class="section-header">
+                <h3>Recent Activity</h3>
+                <i class="fas fa-history" style="color: #2e7d32;"></i>
+            </div>
+            <ul class="activity-list">
+                <li class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>Supervisor Assigned</h4>
+                        <p>Dr. Sarah Johnson has been assigned as your FYP supervisor</p>
+                        <div class="activity-time">2 days ago</div>
+                    </div>
+                </li>
+                <li class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>Proposal Document Uploaded</h4>
+                        <p>You have uploaded the initial proposal document</p>
+                        <div class="activity-time">1 week ago</div>
+                    </div>
+                </li>
+                <li class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>FYP Idea Approved</h4>
+                        <p>Your FYP idea "AI-Based Learning System" has been approved</p>
+                        <div class="activity-time">2 weeks ago</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </main>
+</div>
+
+<!-- NEW: Idea Submission Modal -->
+<div class="modal-overlay" id="ideaModal">
+    <div class="idea-modal">
+        <div class="modal-header">
+            <h2>Submit FYP Idea</h2>
+            <button class="close-modal" id="closeModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="ideaForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="projectTitle">Project Title *</label>
+                        <input type="text" id="projectTitle" placeholder="Enter your project title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="domain">Domain *</label>
+                        <select id="domain" required>
+                            <option value="">Select Domain</option>
+                            <option value="ai">Artificial Intelligence</option>
+                            <option value="web">Web Development</option>
+                            <option value="mobile">Mobile Applications</option>
+                            <option value="data">Data Science</option>
+                            <option value="iot">Internet of Things</option>
+                            <option value="cyber">Cyber Security</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Project Description *</label>
+                    <textarea id="description" placeholder="Describe your project idea, objectives, and expected outcomes..." required></textarea>
+                    <div class="character-count" id="descriptionCount">0/500 characters</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="objectives">Key Objectives *</label>
+                    <textarea id="objectives" placeholder="List the main objectives of your project..." required></textarea>
+                    <div class="character-count" id="objectivesCount">0/300 characters</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="technologies">Technologies to be Used</label>
+                    <input type="text" id="technologies" placeholder="e.g., Python, React, TensorFlow, MongoDB...">
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Supporting Document (Optional)</label>
+                    <div class="file-upload" id="fileUploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload or drag and drop</p>
+                        <span>PDF, DOC, DOCX (Max. 5MB)</span>
+                        <input type="file" id="supportingDoc" class="file-input" accept=".pdf,.doc,.docx">
+                    </div>
+                    <div class="uploaded-file" id="uploadedFile">
+                        <i class="fas fa-file-pdf"></i>
+                        <span id="fileName">document.pdf</span>
+                        <button type="button" class="remove-file" id="removeFile">&times;</button>
+                    </div>
+                </div>
+
+                <div class="requirements-list">
+                    <h4>Submission Requirements:</h4>
+                    <ul>
+                        <li>Project title should be clear and descriptive</li>
+                        <li>Description must be at least 150 characters</li>
+                        <li>Specify at least 3 key objectives</li>
+                        <li>Select appropriate domain for your project</li>
+                        <li>Ensure your idea is original and innovative</li>
+                    </ul>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-cancel" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-submit" id="submitBtn">Submit Idea</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Background Slider
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        slides[index].classList.add('active');
+    }
+    
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+    }
+    
+    setInterval(nextSlide, 5000);
+    
+    // Modal functionality
+    const ideaModal = document.getElementById('ideaModal');
+    const ideaSubmissionCard = document.getElementById('ideaSubmissionCard');
+    const viewIdeaBtn = document.getElementById('viewIdeaBtn');
+    const closeModal = document.getElementById('closeModal');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const ideaForm = document.getElementById('ideaForm');
+    const fileUploadArea = document.getElementById('fileUploadArea');
+    const supportingDoc = document.getElementById('supportingDoc');
+    const uploadedFile = document.getElementById('uploadedFile');
+    const fileName = document.getElementById('fileName');
+    const removeFile = document.getElementById('removeFile');
+    const description = document.getElementById('description');
+    const objectives = document.getElementById('objectives');
+    const descriptionCount = document.getElementById('descriptionCount');
+    const objectivesCount = document.getElementById('objectivesCount');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    // Open modal when clicking on card or view button
+    ideaSubmissionCard.addEventListener('click', openModal);
+    viewIdeaBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        openModal();
+    });
+    
+    function openModal() {
+        ideaModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    
+    // Close modal
+    closeModal.addEventListener('click', closeModalFunc);
+    cancelBtn.addEventListener('click', closeModalFunc);
+    ideaModal.addEventListener('click', function(e) {
+        if (e.target === ideaModal) {
+            closeModalFunc();
+        }
+    });
+    
+    function closeModalFunc() {
+        ideaModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+    
+    // File upload functionality
+    fileUploadArea.addEventListener('click', () => supportingDoc.click());
+    
+    fileUploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        fileUploadArea.style.borderColor = '#4caf50';
+        fileUploadArea.style.background = 'rgba(76, 175, 80, 0.1)';
+    });
+    
+    fileUploadArea.addEventListener('dragleave', () => {
+        fileUploadArea.style.borderColor = '#ddd';
+        fileUploadArea.style.background = '';
+    });
+    
+    fileUploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        fileUploadArea.style.borderColor = '#ddd';
+        fileUploadArea.style.background = '';
+        
+        if (e.dataTransfer.files.length) {
+            supportingDoc.files = e.dataTransfer.files;
+            handleFileSelection();
+        }
+    });
+    
+    supportingDoc.addEventListener('change', handleFileSelection);
+    
+    function handleFileSelection() {
+        if (supportingDoc.files.length) {
+            const file = supportingDoc.files[0];
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size must be less than 5MB');
+                supportingDoc.value = '';
+                return;
+            }
+            fileName.textContent = file.name;
+            uploadedFile.style.display = 'flex';
+        }
+    }
+    
+    removeFile.addEventListener('click', () => {
+        supportingDoc.value = '';
+        uploadedFile.style.display = 'none';
+    });
+    
+    // Character count for textareas
+    description.addEventListener('input', updateCharacterCount);
+    objectives.addEventListener('input', updateCharacterCount);
+    
+    function updateCharacterCount() {
+        const descLength = description.value.length;
+        const objLength = objectives.value.length;
+        
+        descriptionCount.textContent = `${descLength}/500 characters`;
+        objectivesCount.textContent = `${objLength}/300 characters`;
+        
+        // Update styling based on character count
+        descriptionCount.className = 'character-count';
+        objectivesCount.className = 'character-count';
+        
+        if (descLength > 400) descriptionCount.classList.add('warning');
+        if (descLength > 480) descriptionCount.classList.add('error');
+        
+        if (objLength > 250) objectivesCount.classList.add('warning');
+        if (objLength > 280) objectivesCount.classList.add('error');
+        
+        // Enable/disable submit button based on requirements
+        const isDescriptionValid = descLength >= 150 && descLength <= 500;
+        const isObjectivesValid = objLength >= 50 && objLength <= 300;
+        const isTitleValid = document.getElementById('projectTitle').value.length > 0;
+        const isDomainValid = document.getElementById('domain').value !== '';
+        
+        submitBtn.disabled = !(isDescriptionValid && isObjectivesValid && isTitleValid && isDomainValid);
+    }
+    
+    // Form submission
+    ideaForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Show loading state
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+        submitBtn.disabled = true;
+        
+        // Simulate API call
+        setTimeout(() => {
+            alert('FYP idea submitted successfully! It will be reviewed by the department.');
+            closeModalFunc();
+            submitBtn.innerHTML = 'Submit Idea';
+            submitBtn.disabled = false;
+            ideaForm.reset();
+            uploadedFile.style.display = 'none';
+            updateCharacterCount();
+        }, 2000);
+    });
+    
+    // Initialize character count on load
+    updateCharacterCount();
+</script>
+
+</body>
+</html>
